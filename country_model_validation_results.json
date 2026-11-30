@@ -1,0 +1,58 @@
+{
+  "dataset": "World Bank Global Findex 2025 individual microdata (survey fieldwork 2024)",
+  "source_file": "findex_microdata_2025_labelled_update112425.csv",
+  "rows": 144090,
+  "columns": 199,
+  "target": "account_fin: 1=Yes, 0=No/Do not know/Refused",
+  "features": [
+    "female",
+    "age",
+    "educ",
+    "inc_q",
+    "emp_in",
+    "urbanicity",
+    "internet_use"
+  ],
+  "evaluation": "5-fold stratified out-of-fold evaluation within each country; weighted by wgt.",
+  "countries": {
+    "Ghana": {
+      "sample_n": 1000,
+      "unweighted_yes_share": 0.456,
+      "survey_weighted_yes_share": 0.38741103375690805,
+      "weighted_roc_auc": 0.8100735364110878,
+      "weighted_pr_auc": 0.7536678592306432,
+      "weighted_accuracy_at_0_50": 0.7330646707677551,
+      "weighted_balanced_accuracy_at_0_50": 0.7076577601735484,
+      "weighted_precision_at_0_50": 0.6769569311417908,
+      "weighted_recall_at_0_50": 0.5948273850400286,
+      "weighted_f1_at_0_50": 0.6332402688290841,
+      "weighted_brier": 0.1682757164441449,
+      "oof_weighted_mean_score": 0.3869627529578527
+    },
+    "Nigeria": {
+      "sample_n": 1000,
+      "unweighted_yes_share": 0.756,
+      "survey_weighted_yes_share": 0.5972770563029365,
+      "weighted_roc_auc": 0.8296477987022889,
+      "weighted_pr_auc": 0.8785272594022283,
+      "weighted_accuracy_at_0_50": 0.7511275424918331,
+      "weighted_balanced_accuracy_at_0_50": 0.7389866768434571,
+      "weighted_precision_at_0_50": 0.7860937364005879,
+      "weighted_recall_at_0_50": 0.8013902183865259,
+      "weighted_f1_at_0_50": 0.7936682814168382,
+      "weighted_brier": 0.16518782137513477,
+      "oof_weighted_mean_score": 0.5966276522919092
+    }
+  },
+  "model_files": {
+    "Ghana": "findex_gha_access_model.joblib",
+    "Nigeria": "findex_nga_access_model.joblib"
+  },
+  "limitations": [
+    "The target is an observed survey response, not a credit approval or future repayment outcome.",
+    "The value 0 combines No/Do not know/Refused in the data dictionary.",
+    "Each country model is trained on 1,000 respondents; five-fold cross-validation is internal validation, not an independent later-time sample.",
+    "Predicted scores are indicators for research and outreach prioritisation, not automated decisions.",
+    "Inputs are individual-level, not firm-level."
+  ]
+}
